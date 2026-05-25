@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+pandas
+openpyxl
+python-multipart
+kiteconnect
+PyJWT
+bcrypt
+

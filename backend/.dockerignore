@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.pyre_configuration
+pyrightconfig.json
+
+# Virtual environment — never copy into the image
+.venv/
+venv/
+env/
+
+# Local database — production DB lives on the Fly.io volume, not baked in
+*.db
+*.db-shm
+*.db-wal
+
+# Local env file — secrets are injected via fly secrets
+.env
+
+# Editor / OS
+.DS_Store
+.vscode/
+*.swp

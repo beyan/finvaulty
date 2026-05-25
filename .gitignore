@@ -1,0 +1,43 @@
+# ── Frontend ──────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# ── Backend ───────────────────────────────────────────────
+backend/__pycache__/
+backend/**/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+backend/.venv/
+.venv/
+venv/
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+*.db
+*.db-shm
+*.db-wal
+backend/.env
+.env
+.env.local
+
+# ── Build / temp ──────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ── OS ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Reports (local generated files) ──────────────────────
+reports/

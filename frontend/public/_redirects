@@ -1,0 +1,3 @@
+# Cloudflare Pages — SPA fallback
+# All routes are handled by React Router; send everything to index.html
+/*    /index.html    200

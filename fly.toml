@@ -1,0 +1,53 @@
+# ── FinVaulty — Fly.io configuration ──────────────────────────────────────────
+# Deploy with: fly deploy  (from the repo root)
+#
+# Before first deploy run:
+#   fly apps create finvaulty-api          # pick a unique app name
+#   fly volumes create finvaulty_data \
+#       --app finvaulty-api --region sin --size 1
+#   fly secrets set SECRET_KEY="$(openssl rand -hex 32)" --app finvaulty-api
+#   fly secrets set CORS_ORIGINS="https://<your-pages-subdomain>.pages.dev" \
+#       --app finvaulty-api
+
+app       = "finvaulty-api"          # change to your chosen app name
+primary_region = "sin"               # Singapore — closest to India on Fly.io
+
+[build]
+  dockerfile = "backend/Dockerfile"
+  # Build context is the repo root so the Dockerfile can COPY backend/app/
+  # Use:  fly deploy --dockerfile backend/Dockerfile
+
+[env]
+  SQLITE_DB_PATH = "/data/finvaulty.db"
+  ENV            = "production"
+
+# Persistent volume — SQLite lives here
+[mounts]
+  source      = "finvaulty_data"
+  destination = "/data"
+
+[http_service]
+  internal_port        = 8000
+  force_https          = true
+  auto_stop_machines   = true    # spins down when idle (free-tier friendly)
+  auto_start_machines  = true    # wakes on next request (~1-2s cold start)
+  min_machines_running = 0       # set to 1 (~$1.94/mo) to avoid cold starts
+
+  [http_service.concurrency]
+    type       = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+[[vm]]
+  memory = "256mb"    # free tier; bump to "512mb" if pandas OOMs (~$1.94/mo)
+  cpus   = 1
+
+[checks]
+  [checks.health]
+    grace_period  = "10s"
+    interval      = "30s"
+    method        = "GET"
+    path          = "/health"
+    port          = 8000
+    timeout       = "5s"
+    type          = "http"
